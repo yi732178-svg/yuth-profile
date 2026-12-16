@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YUTH</title>
+<meta name="claude:search" content="Single-page profile site for a hip-hop DJ called YUTH. A header with a graffiti-style YUTH logo, three menu links that scroll to an intro, an event-poster list and a mix-set video area, and a night mode switch. Minimal fashion-brand look, black on white or white on black.">
+<style>
+@font-face{font-family:NanumSquare;src:url(assets/nanumsquare-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:NanumSquare;src:url(assets/nanumsquare-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:NanumSquare;src:url(assets/nanumsquare-800.woff2) format('woff2');font-weight:800;font-display:swap}
+:root{--bg:#fff;--ink:#000;--mute:#8a8a8a;--line:#e6e6e6;--box:#f4f4f4;color-scheme:light}
+:root.night{--bg:#000;--ink:#fff;--mute:#8d8d8d;--line:#262626;--box:#111;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:400 13px/1.5 "Helvetica Neue",Helvetica,Arial,NanumSquare,sans-serif;overflow-x:clip;transition:background .25s,color .25s}
+a{color:inherit}
+img{display:block;max-width:100%}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:10px 20px;height:68px}
+nav{display:flex;gap:22px}
+nav a,.mode{font-size:12px;text-decoration:none;white-space:nowrap}
+nav a:hover,.mode:hover{text-decoration:underline;text-underline-offset:3px}
+.logo{display:block;height:44px}
+.logo img{height:100%;width:auto}
+:root.night .logo img{filter:invert(1)}
+.mode{justify-self:end;background:none;border:0;color:inherit;font:inherit;font-size:12px;cursor:pointer;padding:12px 0;display:flex;gap:8px;align-items:center}
+.sw{width:28px;height:16px;border:1px solid currentColor;border-radius:9px;position:relative}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:currentColor;transition:left .2s}
+:root.night .sw::after{left:14px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.menu{display:none}
+
+/* sections */
+main{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section:last-child{border-bottom:0}
+h2{font:700 13px/1.4 "Helvetica Neue",Helvetica,Arial,NanumSquare,sans-serif;margin:0 0 6px}
+.lede{color:var(--mute);margin:0 0 32px;max-width:520px}
+
+/* 1. intro */
+#about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:32px}
+#about figure{margin:0;display:flex;justify-content:center}
+#about figure .frame{background:var(--bg);border:3px solid var(--bg);padding:22px 28px 56px;width:100%;max-width:329px;transition:background .25s}#about figure img{width:75%;height:auto;margin:0 auto}
+.intro{font-family:NanumSquare,sans-serif}
+.intro h1{font:800 32px/1.1 NanumSquare,sans-serif;margin:0 0 20px}
+.lines{list-style:none;margin:0;padding:0}
+.lines li{font-size:16px;line-height:1.7;min-height:2.4em;border-bottom:1px dashed var(--line);color:var(--mute);padding:6px 0}
+
+.bio p{margin:0 0 1.1em;font-size:14px;line-height:1.4;word-break:normal}
+.bio p:last-child{margin-bottom:0}
+#about{border-bottom:0;padding-bottom:12px}
+.social{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:8px 0 48px;border-bottom:1px solid var(--line)}
+.social a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:22px;text-decoration:none;font-size:13px}
+.social a:hover{background:var(--ink);color:var(--bg)}
+.social svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.social svg .f{fill:currentColor;stroke:none}
+/* 2. events */
+.events{display:flex;flex-direction:column;gap:72px}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.ev figure{margin:0;display:flex;justify-content:center}
+.pf{background:var(--bg);border:3px solid var(--bg);padding:22px;width:100%;max-width:329px;transition:background .25s}
+.pf img{width:100%;height:auto}
+.ev .info{font-family:NanumSquare,sans-serif}
+.ev h3{font:800 24px/1.2 NanumSquare,sans-serif;margin:0 0 6px}
+.ev .when{margin:0 0 16px;color:var(--mute);font-size:14px}
+.ev .lines{margin-bottom:20px}
+.ev.noig .lines li:last-child{border-bottom:none}
+button.pf{display:block;cursor:zoom-in;position:relative;font:inherit;color:inherit}
+.cnt{position:absolute;right:30px;bottom:30px;background:rgba(0,0,0,.7);color:#fff;font-size:11px;padding:3px 8px;border-radius:10px}
+.todo{color:var(--mute);font-size:13px}
+#viewer{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+#viewer[hidden]{display:none}
+.vbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);font-size:12px}
+.vbar b{font-family:NanumSquare,sans-serif;font-size:14px}
+.vbtn{background:none;border:1px solid var(--ink);color:var(--ink);font:inherit;font-size:12px;min-width:44px;min-height:44px;padding:0 14px;cursor:pointer}
+.vbtn:disabled{opacity:.3;cursor:default}
+#vTrack{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#vTrack::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:20px}
+.slide img{max-width:100%;max-height:calc(100vh - 160px);object-fit:contain}
+.vnav{display:flex;justify-content:center;align-items:center;gap:20px;padding:12px 20px 20px;font-size:12px}
+.ig{font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.ig[aria-disabled]{color:var(--mute);pointer-events:none}
+
+/* 3. mixes */
+.mixes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:28px}
+.slot{aspect-ratio:16/9;background:var(--box);border:1px dashed var(--line);display:grid;place-items:center;color:var(--mute);font-size:12px;text-align:center;padding:12px}
+.slot b{display:block;color:var(--ink);font-size:13px;margin-bottom:4px}
+.mix p{margin:10px 0 0;color:var(--mute)}
+
+footer{max-width:1240px;margin:0 auto;padding:28px 20px 40px;color:var(--mute);font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:760px){
+  header{grid-template-columns:auto 1fr auto;padding:8px 16px;height:60px}
+  .logo{height:36px;justify-self:center}
+  nav{position:fixed;top:60px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:4px 16px 12px;display:none}
+  nav.open{display:flex}
+  nav a{padding:12px 0;font-size:14px}
+  .menu{display:block;background:none;border:0;color:inherit;font:inherit;font-size:12px;padding:12px 0;cursor:pointer}
+  .mode .lbl{display:none}
+  main{padding:0 16px}
+  #about{grid-template-columns:1fr;gap:16px}
+  .ev{grid-template-columns:1fr;gap:16px}
+  .pf{max-width:260px;padding:14px}
+  .ev h3{font-size:20px}
+  #about figure .frame{max-width:217px;padding:14px 18px 36px}
+  .intro h1{font-size:28px}
+  section{padding:44px 0}
+}
+</style>
+</head>
+<body>
+<header>
+  <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">메뉴</button>
+  <nav id="nav">
+    <a href="#about">YUTH 소개</a>
+    <a href="#events">참여 행사</a>
+    <a href="#mixes">YOUTUBE</a>
+  </nav>
+  <a class="logo" href="#about" aria-label="YUTH 맨 위로"><img src="assets/logo.png" alt="YUTH"></a>
+  <button class="mode" id="modeBtn" aria-pressed="false"><span class="lbl">Night Mode</span><span class="sw" aria-hidden="true"></span></button>
+</header>
+
+<main>
+  <section id="about">
+    <figure><div class="frame"><img src="assets/profile.webp" alt="DJ YUTH 프로필 사진"></div></figure>
+    <div class="intro">
+      <h1>DJ YUTH</h1>
+      <div class="bio">
+        <p>스물한 살에 디제잉을 시작한 YUTH는 힙합에서 출발한 DJ이다.</p>
+        <p>2024년 광주 상무지구 라운드라운지에서 5개월간 막내로 지내며 현장의 감각을 몸으로 익혔다. 또 광주과학기술원 선배, 동기, 후배들과 P4L이라는 이름으로 활동하며 힙합을 더 깊이 이해하게 됐다.</p>
+        <p>지금은 힙합을 베이스로 클럽뮤직, Baile Funk, K-POP, 빌보드 팝을 자유롭게 오간다. 장르가 바뀌어도 지루할 틈 없는 플레이로 조금씩 팬층을 쌓아 가는 중이다.</p>
+        <p>지금까지 크고 작은 지역 행사 십여 곳의 무대에 섰다. 무대 밖에서는 유튜브에 믹스셋을 올리고, 취향을 담은 플레이리스트를 만든다.</p>
+        <p>다음 목표는 대학 졸업 후 이태원 SOAP에서 음악을 트는 것이다.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="social">
+    <a href="https://www.instagram.com/yucan163" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="f"/></svg>Instagram</a>
+    <a href="https://youtube.com/@yuth_music" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" class="f"/></svg>YouTube</a>
+    <a href="https://open.spotify.com/playlist/3U1lT90uWVvvz5wT8cupkI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 9.5c3.5-1 7-.6 10 1M7.5 12.8c3-.8 5.8-.5 8.3.9M8 15.8c2.4-.6 4.6-.4 6.6.7"/></svg>Spotify</a>
+  </div>
+
+  <section id="events">
+    <h2>참여 행사</h2>
+    <div class="events" id="evList"></div>
+  </section>
+
+  <section id="mixes">
+    <h2>YOUTUBE</h2>
+    <div class="mixes" id="mixList"></div>
+  </section>
+</main>
+
+<footer><span>© YUTH</span><span>Instagram 링크 추가 예정</span></footer>
+
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vTitle">
+  <div class="vbar"><b id="vTitle"></b><button class="vbtn" id="vClose">닫기 ✕</button></div>
+  <div id="vTrack"></div>
+  <div class="vnav"><button class="vbtn" id="vPrev" aria-label="이전 사진">←</button><span id="vNum"></span><button class="vbtn" id="vNext" aria-label="다음 사진">→</button></div>
+</div>
+
+<script>
+{
+  const root=document.documentElement, btn=document.getElementById('modeBtn');
+  const set=on=>{root.classList.toggle('night',on);btn.setAttribute('aria-pressed',on)};
+  let saved=null;try{saved=localStorage.getItem('yuth-night')}catch(e){}
+  set(saved==='1');
+  btn.addEventListener('click',()=>{const on=!root.classList.contains('night');set(on);try{localStorage.setItem('yuth-night',on?'1':'0')}catch(e){}});
+
+  const nav=document.getElementById('nav'), mb=document.getElementById('menuBtn');
+  mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+  nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
+
+  const P1='assets/poster-1.jpg', P2='assets/poster-2.jpg';
+  const P3='assets/poster-3.jpg';
+  const P4='assets/poster-4.jpg';
+  const P5='assets/poster-5.jpg';
+  const P6='assets/poster-6.jpg';
+  const P7='assets/poster-7.jpg';
+  const P8='assets/poster-8.jpg';
+  const P9='assets/poster-9.jpg';
+  const P10='assets/poster-10.jpg';
+  const P11='assets/poster-11.jpg';
+  // 행사 데이터: 새 행사는 여기에 한 항목만 추가하면 돼요. photos의 첫 장이 대표 포스터예요.
+  const events=[
+    {title:'RUNNING &amp; FLOW', when:'2026.11.14 · 첨단 COTE (광주)',
+     lines:['모커클 광주(MORNING COFFEE CLUB GWANGJU)의 아침 러닝 &amp; 플로우 행사'],
+     ig:'https://www.instagram.com/p/DfbkGKykRJE/', photos:[P2]},
+    {title:'제5회 무등산권 지오마라톤', when:'2026.10.10 · 금호화순스파리조트 (화순)',
+     lines:['유네스코 세계지질공원 재인증을 기념해 전남광주통합특별시가 주최한 무등산권 지오마라톤'], ig:'', photos:[P6]},
+    {title:'LUMIER FESTIVAL', when:'2026.10.01 · 광주과학기술원 (광주)',
+     lines:['광주과학기술원 LUMIER 페스티벌'], ig:'https://www.instagram.com/p/Dcup4x4R-4L/', photos:[P10]},
+    {title:'MANS NIGHT', when:'2026.09.03 · 첨단 놀자고펍파티룸 (광주)',
+     lines:['YUTH와 WANI가 주최한 광주과학기술원 22학번 개강파티'], ig:'', photos:[P9]},
+    {title:'ROUND HIPHOP LOUNGE', when:'2026.08.06 · 라운드라운지 (광주 상무지구)',
+     lines:['광주 상무지구 라운드라운지 타임디제이'], ig:'https://www.instagram.com/round.hiphop/', photos:[P8]},
+    {title:'WELLNESS DAY', when:'2026.07.17 · 장성 구르미머무는 카페',
+     lines:['F45, 소원무브먼트와 함께 진행한 웰니스데이'], ig:'https://www.instagram.com/p/Dbsd7hukrev/', photos:[P11]},
+    {title:'SUMMER HIPHOP PARTY', when:'2026.07.04 · Groovy (광주 첨단)',
+     lines:['광주 첨단 Groovy에서 진행한 썸머힙합파티'], ig:'https://www.instagram.com/groovybymusic/', photos:[P7]},
+    {title:'모닝러닝레이브', when:'2026.06.03 · 카페 반헤이브 (광주 북구)',
+     lines:['제9회 전국동시지방선거일, 모커클 광주가 진행한 모닝러닝레이브'], ig:'https://www.instagram.com/p/DY_uF-lkq4i/', photos:[P5]},
+    {title:'광주대학교 수직마라톤 대회', when:'2026.05.30 · 광주대학교 운동장 (광주)',
+     lines:['광주대학교가 주최한 광주 지역 최초 수직마라톤 대회'], ig:'', photos:[P4]},
+    {title:'HEALING BY RUN', when:'2026.04.11 · 장성 구르미머무는 카페',
+     lines:['러닝크루 하랑(HARANG)이 주최한 러닝페스티벌'], ig:'', photos:[P1]},
+    {title:'IGNITION', when:'2026.01.09 · 홍대 긱라이브하우스 (서울)',
+     lines:['광주과학기술원 단독공연'], ig:'', photos:[P3]}
+  ];
+  document.getElementById('evList').innerHTML=events.map((e,i)=>`
+    <article class="ev${e.ig?'':' noig'}">
+      <figure><button class="pf" data-ev="${i}" aria-label="${e.title} 사진 ${e.photos.length}장 보기"><img src="${e.photos[0]}" alt="" loading="lazy">${e.photos.length>1?`<span class="cnt">1 / ${e.photos.length}</span>`:''}</button></figure>
+      <div class="info">
+        <h3>${e.title}</h3>
+        <p class="when">${e.when}</p>
+        ${e.lines.length?`<ol class="lines">${e.lines.map(l=>`<li>${l}</li>`).join('')}</ol>`:''}
+        ${e.ig?`<a class="ig" href="${e.ig}" target="_blank" rel="noopener">인스타그램 보기</a>`:''}
+      </div>
+    </article>`).join('');
+
+  // 상세 보기
+  const dlg=document.getElementById('viewer'), track=document.getElementById('vTrack'), vNum=document.getElementById('vNum'), vTitle=document.getElementById('vTitle');
+  let cur=0, n=0, lastBtn=null;
+  const go=k=>{cur=Math.max(0,Math.min(n-1,k));track.children[cur].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})};
+  track.addEventListener('scroll',()=>{cur=Math.round(track.scrollLeft/track.clientWidth);vNum.textContent=(cur+1)+' / '+n;document.getElementById('vPrev').disabled=cur===0;document.getElementById('vNext').disabled=cur>=n-1},{passive:true});
+  const open=i=>{const ev=events[i];n=ev.photos.length;cur=0;vTitle.innerHTML=ev.title;
+    track.innerHTML=ev.photos.map((p,k)=>`<div class="slide"><img src="${p}" alt="사진 ${k+1}"></div>`).join('');
+    vNum.textContent='1 / '+n;document.getElementById('vPrev').disabled=true;document.getElementById('vNext').disabled=n<2;
+    dlg.hidden=false;document.body.style.overflow='hidden';track.scrollLeft=0;document.getElementById('vClose').focus()};
+  const close=()=>{dlg.hidden=true;document.body.style.overflow='';track.innerHTML='';if(lastBtn)lastBtn.focus()};
+  document.getElementById('evList').addEventListener('click',e=>{const b=e.target.closest('.pf');if(b){lastBtn=b;open(+b.dataset.ev)}});
+  document.getElementById('vPrev').addEventListener('click',()=>go(cur-1));
+  document.getElementById('vNext').addEventListener('click',()=>go(cur+1));
+  document.getElementById('vClose').addEventListener('click',close);
+  dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+  document.addEventListener('keydown',e=>{if(dlg.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
+
+  // 영상이 생기면 아래 mixes에 {title,date,url}을 넣는다. 형식: 썸네일 칸(.mix > .slot) + 아래 '제목 · 날짜'.
+  const mixes=[];
+  document.getElementById('mixList').innerHTML=mixes.length?mixes.map((m,n)=>`
+    <div class="mix">
+      <div class="slot"><div><b>믹스셋 ${n+1}</b>유튜브 영상 자리</div></div>
+      <p>${m.title} · ${m.date}</p>
+    </div>`).join(''):`<p class="mixEmpty" style="grid-column:1/-1;margin:0">아직 업로드된 영상이 없습니다.</p>`;
+}
+</script>
+</body>
+</html>
