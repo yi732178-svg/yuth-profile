@@ -68,6 +68,8 @@ h2{font:700 13px/1.4 "Helvetica Neue",Helvetica,Arial,NanumSquare,sans-serif;mar
 .ev .when{margin:0 0 16px;color:var(--mute);font-size:14px}
 .ev .lines{margin-bottom:20px}
 .ev.noig .lines li:last-child{border-bottom:none}
+#upWrap{margin-bottom:56px;padding-bottom:56px;border-bottom:1px solid var(--line)}
+#upWrap[hidden]{display:none}
 button.pf{display:block;cursor:zoom-in;position:relative;font:inherit;color:inherit}
 .cnt{position:absolute;right:30px;bottom:30px;background:rgba(0,0,0,.7);color:#fff;font-size:11px;padding:3px 8px;border-radius:10px}
 .todo{color:var(--mute);font-size:13px}
@@ -146,6 +148,10 @@ footer{max-width:1240px;margin:0 auto;padding:28px 20px 40px;color:var(--mute);f
   </div>
 
   <section id="events">
+    <div id="upWrap" hidden>
+      <h2>UPCOMING</h2>
+      <div class="events" id="upList"></div>
+    </div>
     <h2>참여 행사</h2>
     <div class="events" id="evList"></div>
   </section>
@@ -215,7 +221,8 @@ footer{max-width:1240px;margin:0 auto;padding:28px 20px 40px;color:var(--mute);f
     {title:'IGNITION', when:'2026.01.09 · 홍대 긱라이브하우스 (서울)',
      lines:['광주과학기술원 단독공연'], ig:'', photos:[P3]}
   ];
-  document.getElementById('evList').innerHTML=events.map((e,i)=>`
+  // 날짜(when 앞 YYYY.MM.DD)가 오늘(한국 시간) 이후면 UPCOMING, 지나면 참여 행사로 자동 이동해요.
+  const card=(e,i)=>`
     <article class="ev${e.ig?'':' noig'}">
       <figure><button class="pf" data-ev="${i}" aria-label="${e.title} 사진 ${e.photos.length}장 보기"><img src="${e.photos[0]}" alt="" loading="lazy">${e.photos.length>1?`<span class="cnt">1 / ${e.photos.length}</span>`:''}</button></figure>
       <div class="info">
@@ -224,7 +231,14 @@ footer{max-width:1240px;margin:0 auto;padding:28px 20px 40px;color:var(--mute);f
         ${e.lines.length?`<ol class="lines">${e.lines.map(l=>`<li>${l}</li>`).join('')}</ol>`:''}
         ${e.ig?`<a class="ig" href="${e.ig}" target="_blank" rel="noopener">인스타그램 보기</a>`:''}
       </div>
-    </article>`).join('');
+    </article>`;
+  const dOf=e=>e.when.slice(0,10), today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10).replace(/-/g,'.');
+  const idx=events.map((e,i)=>i);
+  const up=idx.filter(i=>dOf(events[i])>=today).sort((a,b)=>dOf(events[a])<dOf(events[b])?-1:1);
+  const past=idx.filter(i=>dOf(events[i])<today).sort((a,b)=>dOf(events[a])<dOf(events[b])?1:-1);
+  document.getElementById('upList').innerHTML=up.map(i=>card(events[i],i)).join('');
+  document.getElementById('upWrap').hidden=!up.length;
+  document.getElementById('evList').innerHTML=past.map(i=>card(events[i],i)).join('');
 
   // 상세 보기
   const dlg=document.getElementById('viewer'), track=document.getElementById('vTrack'), vNum=document.getElementById('vNum'), vTitle=document.getElementById('vTitle');
@@ -236,7 +250,7 @@ footer{max-width:1240px;margin:0 auto;padding:28px 20px 40px;color:var(--mute);f
     vNum.textContent='1 / '+n;document.getElementById('vPrev').disabled=true;document.getElementById('vNext').disabled=n<2;
     dlg.hidden=false;document.body.style.overflow='hidden';track.scrollLeft=0;document.getElementById('vClose').focus()};
   const close=()=>{dlg.hidden=true;document.body.style.overflow='';track.innerHTML='';if(lastBtn)lastBtn.focus()};
-  document.getElementById('evList').addEventListener('click',e=>{const b=e.target.closest('.pf');if(b){lastBtn=b;open(+b.dataset.ev)}});
+  document.getElementById('events').addEventListener('click',e=>{const b=e.target.closest('.pf');if(b){lastBtn=b;open(+b.dataset.ev)}});
   document.getElementById('vPrev').addEventListener('click',()=>go(cur-1));
   document.getElementById('vNext').addEventListener('click',()=>go(cur+1));
   document.getElementById('vClose').addEventListener('click',close);
